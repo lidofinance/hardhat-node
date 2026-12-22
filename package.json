@@ -12,6 +12,6 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "hardhat": "^3.21.2"
+    "hardhat": "^3.22.0"
   }
 }
