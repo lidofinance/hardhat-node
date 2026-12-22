@@ -9,7 +9,9 @@ export default createConfig({
     hardhat: {
       ...networks.maybeChainIdConfig(11155111),
       ...networks.hardforkConfig(),
-      forking: { url: networks.rpcUrl("eth", "sepolia") },
+      ...networks.blockGasLimitConfig(),
+      ...networks.contractSizeConfig(),
+      ...networks.forkingConfig("eth", "sepolia"),
     },
   },
 });
