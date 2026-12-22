@@ -9,7 +9,9 @@ export default createConfig({
     hardhat: {
       ...networks.maybeChainIdConfig(1),
       ...networks.hardforkConfig(),
-      forking: { url: networks.rpcUrl("eth", "mainnet") },
+      ...networks.blockGasLimitConfig(),
+      ...networks.contractSizeConfig(),
+      ...networks.forkingConfig("eth", "mainnet"),
     },
   },
 });

@@ -54,8 +54,32 @@ function hardforkConfig() {
   return { hardfork: env.HARDFORK() };
 }
 
+function blockGasLimitConfig() {
+  const blockGasLimit = env.BLOCK_GAS_LIMIT();
+  return blockGasLimit ? { blockGasLimit } : {};
+}
+
+function contractSizeConfig() {
+  return env.ALLOW_UNLIMITED_CONTRACT_SIZE()
+    ? { allowUnlimitedContractSize: true }
+    : {};
+}
+
+function forkingConfig(chainName: ChainName, networkName: NetworkName) {
+  const blockNumber = env.FORKING_BLOCK_NUMBER();
+  return {
+    forking: {
+      url: rpcUrl(chainName, networkName),
+      ...(blockNumber ? { blockNumber } : {}),
+    },
+  };
+}
+
 export default {
   rpcUrl,
   hardforkConfig,
   maybeChainIdConfig,
+  blockGasLimitConfig,
+  contractSizeConfig,
+  forkingConfig,
 };

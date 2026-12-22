@@ -38,6 +38,30 @@ function HARDFORK() {
   return process.env["HARDFORK"] || "prague";
 }
 
+function optionalInt(name: string): number | undefined {
+  const value = process.env[name];
+  if (!value) return undefined;
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) {
+    throw new Error(`${name} must be a positive integer, got "${value}"`);
+  }
+  return parsed;
+}
+
+function BLOCK_GAS_LIMIT() {
+  return optionalInt("BLOCK_GAS_LIMIT");
+}
+
+function FORKING_BLOCK_NUMBER() {
+  return optionalInt("FORKING_BLOCK_NUMBER");
+}
+
+function ALLOW_UNLIMITED_CONTRACT_SIZE() {
+  return ["1", "true", "yes"].includes(
+    (process.env["ALLOW_UNLIMITED_CONTRACT_SIZE"] || "").toLowerCase(),
+  );
+}
+
 export default {
   ETH_RPC_URL,
   ARB_RPC_URL,
@@ -49,4 +73,7 @@ export default {
   ALCHEMY_TOKEN,
   DONT_SET_CHAIN_ID,
   HARDFORK,
+  BLOCK_GAS_LIMIT,
+  FORKING_BLOCK_NUMBER,
+  ALLOW_UNLIMITED_CONTRACT_SIZE,
 };

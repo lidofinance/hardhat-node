@@ -4,7 +4,7 @@
 # If you need more help, visit the Dockerfile reference guide at
 # https://docs.docker.com/go/dockerfile-reference/
 
-ARG NODE_VERSION=lts
+ARG NODE_VERSION=24
 FROM node:${NODE_VERSION}-alpine
 
 ARG PNPM_VERSION=10.26.2
