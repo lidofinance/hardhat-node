@@ -91,10 +91,12 @@ To fix this `chainId` must not be set in the forked node. To do so set `DONT_SET
 
 ### Updating hardhat version
 
+Hardhat 2 images (`2.x` tags) are built from the `hardhat-2` branch. Hardhat 3 images (`3.x` tags) are built from `main`.
+
 - set the new version in package.json
 - run `pnpm install`
-- create new branch `feat/hardhat-<version>`
-- create a PR
+- create new branch `feat/hardhat-<version>` from the branch of the release line
+- create a PR into the branch of the release line
 - merge the PR
 - create a new tag with the version `git tag -a <version> -m "Hardhat version <version>"`
-- push the tag `git push --tags`
+- push only this tag `git push origin <version>`
