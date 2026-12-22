@@ -6,12 +6,12 @@
   },
   "packageManager": "pnpm@10.26.2",
   "devDependencies": {
-    "@types/node": "^26.6.10",
-    "prettier": "^3.10.1",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "hardhat": "^3.24.0"
+    "hardhat": "^3.25.0"
   }
 }
